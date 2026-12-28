@@ -44,7 +44,7 @@ module Xirr
     def pmt(rate, nper, pv, fv = 0.0, type = 0)
       validate_type!(type)
       raise ArgumentError, 'nper must be non-zero' if nper.zero?
-      return -(pv + fv) / nper * 1.0 if rate.zero?
+      return -(pv + fv) / nper.to_f if rate.zero?
 
       -(pv * (1 + rate)**nper + fv) / annuity(rate, nper, type) * 1.0
     end
@@ -71,7 +71,7 @@ module Xirr
     def nper(rate, pmt, pv, fv = 0.0, type = 0)
       validate_type!(type)
       raise ArgumentError, 'undefined' if rate.zero? && pmt.zero?
-      return -(pv + fv) / pmt * 1.0 if rate.zero?
+      return -(pv + fv) / pmt.to_f if rate.zero?
       raise ArgumentError, 'undefined' if 1 + rate <= 0
 
       k = pmt * (1 + rate * type) / rate

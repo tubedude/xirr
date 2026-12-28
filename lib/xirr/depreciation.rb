@@ -14,7 +14,7 @@ module Xirr
     def sln(cost, salvage, life)
       raise ArgumentError, 'life must be non-zero' if life.zero?
 
-      (cost - salvage) / life * 1.0
+      (cost - salvage) / life.to_f
     end
 
     # Sum-of-years'-digits depreciation for a single +period+ — an accelerated

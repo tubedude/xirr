@@ -5,6 +5,10 @@ describe 'Xirr::Depreciation' do
     assert_equal 1800.0, Xirr::Depreciation.sln(10_000, 1_000, 5)
   end
 
+  it 'sln — keeps the fraction with integer arguments' do
+    assert_in_delta 1285.714286, Xirr::Depreciation.sln(10_000, 1_000, 7), 1e-6
+  end
+
   it 'syd — sum of years digits' do
     assert_equal 3000.0, Xirr::Depreciation.syd(10_000, 1_000, 5, 1)
     assert_equal 600.0, Xirr::Depreciation.syd(10_000, 1_000, 5, 5)

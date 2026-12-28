@@ -14,7 +14,7 @@ module Xirr
     def effective_annual_rate(nominal, m)
       raise ArgumentError, 'm must be positive' if m <= 0
 
-      (1 + nominal / m)**m - 1
+      (1 + nominal.to_f / m)**m - 1
     end
 
     # Nominal rate that, compounded +m+ times a year, produces the +effective+
@@ -33,7 +33,7 @@ module Xirr
     def continuous_to_periodic(rate, periods)
       raise ArgumentError, 'periods must be positive' if periods <= 0
 
-      Math.exp(rate / periods) - 1
+      Math.exp(rate.to_f / periods) - 1
     end
   end
 end
