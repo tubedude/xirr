@@ -37,6 +37,11 @@ describe 'Xirr::TVM' do
     assert_equal 0.0, Xirr::TVM.rate(10, -100, 1000)
   end
 
+  it 'pmt and nper — keep the fraction at a zero rate with integer arguments' do
+    assert_in_delta(-27.777778, Xirr::TVM.pmt(0, 36, 1000, 0), 1e-6)
+    assert_in_delta 3.333333, Xirr::TVM.nper(0, -300, 1000, 0), 1e-6
+  end
+
   it 'validates the type argument' do
     assert_raises(ArgumentError) { Xirr::TVM.fv(0.05, 10, -100, -1000, 2) }
   end
